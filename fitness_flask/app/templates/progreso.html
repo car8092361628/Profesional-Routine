@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Mi Progreso{% endblock %}
+
+{% block content %}
+<h2>Mi Progreso</h2>
+<div id="progreso-container">
+    <p>Cargando progreso...</p>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('/api/obtener_progreso')
+        .then(response => response.json())
+        .then(data => {
+            const progreso = data.progreso || {};
+            const container = document.getElementById('progreso-container');
+            
+            if (Object.keys(progreso).length === 0) {
+                container.innerHTML = '<p>No hay progreso registrado aún. ¡Empieza una rutina!</p>';
+            } else {
+                let html = '<ul class="list-group">';
+                for (const [ejercicio, completado] of Object.entries(progreso)) {
+                    html += `<li class="list-group-item">${ejercicio}: ${completado ? 'Completado' : 'Pendiente'}</li>`;
+                }
+                html += '</ul>';
+                container.innerHTML = html;
+            }
+        })
+        .catch(error => {
+            console.error('Error cargando progreso:', error);
+            document.getElementById('progreso-container').innerHTML = '<p>Error cargando progreso.</p>';
+        });
+});
+</script>
+{% endblock %}

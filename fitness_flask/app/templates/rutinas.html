@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Rutinas de Ejercicio{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Rutinas Disponibles</h2>
+
+<!-- Filtros -->
+<form method="get" class="mb-4">
+    <div class="row g-3">
+        <div class="col-md-3">
+            <select name="nivel" class="form-select">
+                <option value="">Todos los niveles</option>
+                <option value="principiante">Principiante</option>
+                <option value="intermedio">Intermedio</option>
+                <option value="avanzado">Avanzado</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="objetivo" class="form-select">
+                <option value="">Todos los objetivos</option>
+                <option value="fuerza">Fuerza</option>
+                <option value="cardio">Cardio</option>
+                <option value="flexibilidad">Flexibilidad</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <input type="number" name="duracion" class="form-control" placeholder="Duración máx (min)">
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+        </div>
+    </div>
+</form>
+
+<div class="row">
+    {% for rutina in rutinas %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ rutina.nombre }}</h5>
+                <p class="card-text">{{ rutina.descripcion }}</p>
+                <p class="text-muted">Nivel: {{ rutina.nivel }} | Objetivo: {{ rutina.objetivo }} | Duración: {{ rutina.duracion }} min</p>
+                <a href="{{ url_for('main.rutina', rutina_id=rutina.id) }}" class="btn btn-primary">Ver Detalles</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

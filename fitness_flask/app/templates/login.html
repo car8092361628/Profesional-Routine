@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header text-center">
+                <h4>Iniciar Sesión</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-center mb-4">Elige tu método de inicio de sesión</p>
+                
+                <button id="login-google" class="btn btn-outline-danger w-100 mb-3">
+                    <i class="fab fa-google"></i> Continuar con Google
+                </button>
+                
+                <button id="login-facebook" class="btn btn-outline-primary w-100 mb-3">
+                    <i class="fab fa-facebook-f"></i> Continuar con Facebook
+                </button>
+                
+                <button id="login-twitter" class="btn btn-outline-info w-100 mb-3">
+                    <i class="fab fa-twitter"></i> Continuar con Twitter
+                </button>
+                
+                <button id="login-github" class="btn btn-outline-dark w-100">
+                    <i class="fab fa-github"></i> Continuar con GitHub
+                </button>
+                
+                <div class="mt-4 text-center">
+                    <small class="text-muted">Nota: Este es un login simulado para demostración. No requiere credenciales reales.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

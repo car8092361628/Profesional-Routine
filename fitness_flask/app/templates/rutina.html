@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ rutina.nombre }} - Detalles{% endblock %}
+
+{% block content %}
+<h2>{{ rutina.nombre }}</h2>
+<p class="lead">{{ rutina.descripcion }}</p>
+<p>Nivel: {{ rutina.nivel }} | Objetivo: {{ rutina.objetivo }} | Duración: {{ rutina.duracion }} minutos</p>
+
+<h3>Ejercicios</h3>
+<div id="ejercicios" class="list-group">
+    {% for ejercicio in rutina.ejercicios %}
+    <div class="list-group-item">
+        <h5>{{ ejercicio.nombre }}</h5>
+        <p>{{ ejercicio.descripcion }}</p>
+        {% if ejercicio.reps %}
+        <p>Sets: {{ ejercicio.sets }} | Reps: {{ ejercicio.reps }}</p>
+        {% else %}
+        <p>Sets: {{ ejercicio.sets }} | Tiempo: {{ ejercicio.tiempo }} segundos</p>
+        {% endif %}
+        <button class="btn btn-success btn-sm marcar-completado" data-ejercicio="{{ ejercicio.nombre }}">Marcar Completado</button>
+        <div class="progress mt-2" style="height: 10px;">
+            <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="mt-4">
+    <button id="iniciar-rutina" class="btn btn-primary">Iniciar Rutina</button>
+    <div id="temporizador" class="mt-3" style="display: none;">
+        <p>Tiempo restante: <span id="tiempo">0</span> segundos</p>
+        <button id="pausar" class="btn btn-warning">Pausar</button>
+        <button id="reiniciar" class="btn btn-secondary">Reiniciar</button>
+    </div>
+</div>
+{% endblock %}

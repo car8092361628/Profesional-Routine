@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Rutinas de Ejercicio{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center py-5 bg-light">
+    <h1 class="display-4">Bienvenido a tu App de Fitness</h1>
+    <p class="lead">Descubre rutinas de ejercicio personalizadas para alcanzar tus objetivos.</p>
+    <a href="{{ url_for('main.rutinas') }}" class="btn btn-primary btn-lg">Ver Rutinas</a>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Fuerza</h5>
+                <p class="card-text">Rutinas para ganar masa muscular y fuerza.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Cardio</h5>
+                <p class="card-text">Ejercicios para mejorar tu resistencia cardiovascular.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Flexibilidad</h5>
+                <p class="card-text">Yoga y estiramientos para mayor flexibilidad.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

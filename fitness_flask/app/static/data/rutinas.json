@@ -1,0 +1,86 @@
+[
+    {
+        "id": 1,
+        "nombre": "Rutina de Fuerza Básica",
+        "nivel": "principiante",
+        "objetivo": "fuerza",
+        "duracion": 30,
+        "descripcion": "Rutina ideal para comenzar a ganar fuerza muscular.",
+        "ejercicios": [
+            {
+                "nombre": "Push-ups",
+                "sets": 3,
+                "reps": 10,
+                "descripcion": "Flexiones de brazos para pecho y tríceps."
+            },
+            {
+                "nombre": "Squats",
+                "sets": 3,
+                "reps": 15,
+                "descripcion": "Sentadillas para piernas y glúteos."
+            },
+            {
+                "nombre": "Plank",
+                "sets": 3,
+                "tiempo": 30,
+                "descripcion": "Mantén la posición de plancha durante 30 segundos."
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "nombre": "Cardio Intenso",
+        "nivel": "intermedio",
+        "objetivo": "cardio",
+        "duracion": 45,
+        "descripcion": "Rutina para mejorar la resistencia cardiovascular.",
+        "ejercicios": [
+            {
+                "nombre": "Burpees",
+                "sets": 4,
+                "reps": 10,
+                "descripcion": "Ejercicio completo de cuerpo entero."
+            },
+            {
+                "nombre": "Mountain Climbers",
+                "sets": 4,
+                "tiempo": 45,
+                "descripcion": "Escalada de montaña para cardio."
+            },
+            {
+                "nombre": "Jumping Jacks",
+                "sets": 4,
+                "reps": 50,
+                "descripcion": "Saltos con apertura de piernas."
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "nombre": "Yoga Relajante",
+        "nivel": "principiante",
+        "objetivo": "flexibilidad",
+        "duracion": 20,
+        "descripcion": "Sesión de yoga para mejorar la flexibilidad y relajación.",
+        "ejercicios": [
+            {
+                "nombre": "Postura del Niño",
+                "sets": 3,
+                "tiempo": 60,
+                "descripcion": "Postura de relajación."
+            },
+            {
+                "nombre": "Postura del Gato-Vaca",
+                "sets": 3,
+                "reps": 10,
+                "descripcion": "Movimiento alterno para espalda."
+            },
+            {
+                "nombre": "Estiramiento de Piernas",
+                "sets": 3,
+                "tiempo": 30,
+                "descripcion": "Estiramiento de isquiotibiales."
+            }
+        ]
+    }
+]
